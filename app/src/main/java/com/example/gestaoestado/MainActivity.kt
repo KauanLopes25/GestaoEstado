@@ -127,26 +127,31 @@ fun JurosScreen(modifier: Modifier = Modifier) {
                             label = "Valor investimento",
                             placeholder = "Quanto deseja investir?",
                             keyboardType = KeyboardType.Decimal,
-                            modifier = Modifier,
-                            value = capital
+                            modifier = Modifier.fillMaxWidth(),
+                            value = capital,
+                            atualizarValor = { novoValor ->
+                                capital = novoValor
+                            }
                         )
-
-                        OutlinedTextField(
+                        CaixaDeEntrada(
+                            label = "Taxa de juros mensal",
+                            placeholder = "Qual a taxa de juros mensal?",
+                            keyboardType = KeyboardType.Decimal,
+                            modifier = Modifier.fillMaxWidth(),
                             value = taxa,
-                            onValueChange = { taxa = it },
-                            modifier = Modifier.fillMaxWidth(),
-                            label = { Text(text = "Taxa de juros mensal") },
-                            placeholder = { Text(text = "Qual a taxa de juros mensal?") },
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)
+                            atualizarValor = { novoValor ->
+                                taxa = novoValor
+                            }
                         )
-
-                        OutlinedTextField(
-                            value = tempo,
-                            onValueChange = { tempo = it },
+                        CaixaDeEntrada(
+                            label = "Periodo em meses",
+                            placeholder = "Qual o tempo em meses?",
+                            keyboardType = KeyboardType.Decimal,
                             modifier = Modifier.fillMaxWidth(),
-                            label = { Text(text = "Período em meses") },
-                            placeholder = { Text(text = "Qual o tempo em meses?") },
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)
+                            value = tempo,
+                            atualizarValor = { novoValor ->
+                                tempo = novoValor
+                            }
                         )
 
                         Button(
